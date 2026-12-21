@@ -1,11 +1,15 @@
 {
   "name": "@digitalwalletcorp/pg-pooling",
-  "version": "0.2.1",
-  "description": "This is a library for PostgreSQL connection pooling",
+  "version": "1.0.0",
+  "description": "A robust PostgreSQL connection pool wrapper for Node.js based on node-postgres (pg), featuring connection leak detection, query logging, and built-in timeout safeguards.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "scripts": {
     "build": "tsc --project tsconfig.build.json",
+    "tsc": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "yarn:dedupe": "npx yarn-deduplicate --strategy highest yarn.lock",
     "install:dev": "rm -rf lib dest && find node_modules -mindepth 1 -delete && yarn install",
     "version:patch": "npm version patch",
     "version:minor": "npm version minor",
@@ -21,7 +25,7 @@
     "pg",
     "pooling"
   ],
-  "author": "satoshi kotaki",
+  "author": "Digital Wallet Corporation",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -36,16 +40,27 @@
     "src/**/*"
   ],
   "peerDependencies": {
+    "@types/pg": ">=8.0.0",
     "pg": ">=8.0.0"
   },
   "devDependencies": {
-    "@types/jest": "^30.0.0",
+    "@stylistic/eslint-plugin": "5.10.0",
+    "@types/jest": "30.0.0",
     "@types/pg": "^8.16.0",
-    "jest": "^30.3.0",
+    "eslint": "10.11.0",
+    "globals": "17.13.0",
+    "jest": "30.5.2",
     "pg": "^8.16.3",
-    "ts-jest": "^29.4.9",
-    "ts-node": "^10.9.2",
-    "tsconfig-paths": "^4.2.0",
-    "typescript": "6.0.3"
+    "ts-jest": "29.4.14",
+    "ts-node": "10.9.2",
+    "tsconfig-paths": "4.2.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.71.0"
+  },
+  "resolutions": {
+    "eslint": "10.11.0",
+    "typescript-eslint": "8.71.0",
+    "@stylistic/eslint-plugin": "5.10.0",
+    "globals": "17.13.0"
   }
 }

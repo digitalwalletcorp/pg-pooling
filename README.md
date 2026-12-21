@@ -18,11 +18,14 @@ Designed for both server-side Node.js applications and cron-style background job
 #### 📦 Installation
 
 `pg` is a **peer dependency**. Install it alongside this library so the application and the pool share a single `pg` instance.
+In TypeScript projects, also install `@types/pg`, which provides the `pg` types used by this library's type definitions.
 
 ```bash
 npm install @digitalwalletcorp/pg-pooling pg
+npm install -D @types/pg
 # or
 yarn add @digitalwalletcorp/pg-pooling pg
+yarn add -D @types/pg
 ```
 
 #### 📖 Usage

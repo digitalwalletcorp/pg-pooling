@@ -66,12 +66,12 @@ function createDefaultLogger(debug: boolean): PgPoolLogger {
   return {
     debug: (...args: any[]) => {
       if (debug) {
-        console.debug(...args);
+        console.debug(...args); // eslint-disable-line no-console
       }
     },
     info: (...args: any[]) => {
       if (debug) {
-        console.info(...args);
+        console.info(...args); // eslint-disable-line no-console
       }
     },
     warn: (...args: any[]) => process.emitWarning(util.format(...args)),
